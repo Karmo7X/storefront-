@@ -12,7 +12,7 @@ export function NewsletterBanner({ className }: NewsletterBannerProps) {
   return (
     <section id="newsletter" className={className}>
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="surface-panel overflow-hidden rounded-[2rem] bg-text px-6 py-12 text-bg sm:px-10 lg:px-14">
+        <div className="overflow-hidden rounded-[2rem] border border-border bg-text px-6 py-12 text-bg sm:px-10 lg:px-14">
           <p className="text-sm uppercase tracking-[0.3em] text-accent">Insider Access</p>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
             <div>

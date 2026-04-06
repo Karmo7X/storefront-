@@ -53,7 +53,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <AppThemeProvider>
           <div className="min-h-screen">
             <Navbar />
-            <main>{children}</main>
+            <main className="pb-24 md:pb-0">{children}</main>
             <Footer />
             <CartDrawer />
           </div>

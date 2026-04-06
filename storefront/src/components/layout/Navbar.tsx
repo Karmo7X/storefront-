@@ -45,8 +45,8 @@ export function Navbar({ className }: NavbarProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-transparent transition-all duration-300",
-        isScrolled && "border-border bg-bg/80 backdrop-blur-md",
+        "sticky top-0 z-40 border-b border-border bg-bg transition-all duration-300 md:border-transparent md:bg-transparent",
+        isScrolled && "md:border-border md:bg-bg/80 md:backdrop-blur-md",
         className,
       )}
     >

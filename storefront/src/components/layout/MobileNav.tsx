@@ -36,8 +36,8 @@ export function MobileNav({ className }: MobileNavProps) {
         <Menu className="h-4 w-4" aria-hidden="true" />
       </button>
 
-      <div className={cn("fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur md:hidden", className)}>
-        <nav className="mx-auto flex max-w-md items-center justify-between px-6 py-3">
+      <div className={cn("fixed inset-x-0 bottom-3 z-40 px-4 md:hidden", className)}>
+        <nav className="mx-auto flex max-w-sm items-center justify-between rounded-[1.75rem] border border-border bg-surface px-3 py-2 shadow-soft backdrop-blur">
           {mobileItems.map(({ href, label, icon: Icon }) => {
             const isActive = href === "/" ? pathname === href : pathname.startsWith(href.replace("/#", "/"));
 
@@ -46,11 +46,11 @@ export function MobileNav({ className }: MobileNavProps) {
                 key={label}
                 href={href}
                 aria-label={label}
-                className="relative flex flex-col items-center gap-1 pb-1 text-xs text-muted"
+                className="relative flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[11px] text-muted"
               >
                 <Icon className={cn("h-5 w-5", isActive && "text-accent")} aria-hidden="true" />
-                <span className={cn(isActive && "text-text")}>{label}</span>
-                <span className={cn("absolute -bottom-0.5 h-0.5 w-8 rounded-full bg-accent opacity-0", isActive && "opacity-100")} />
+                <span className={cn("truncate", isActive && "text-text")}>{label}</span>
+                <span className={cn("absolute bottom-0.5 h-0.5 w-7 rounded-full bg-accent opacity-0", isActive && "opacity-100")} />
               </Link>
             );
           })}
