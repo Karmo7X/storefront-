@@ -1,0 +1,127 @@
+/* FILE: src/styles/globals.css */
+/* PURPOSE: Define global design tokens, base styles, and shared storefront utilities. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --text: #1a1816;
+  --muted: #6b6560;
+  --accent: #c8a96e;
+  --accent-hover: #b8935a;
+  --border: #e8e4df;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --bg: #0f0e0c;
+  --surface: #1a1916;
+  --text: #f0ece6;
+  --muted: #8a8178;
+  --accent: #c8a96e;
+  --accent-hover: #d4b87e;
+  --border: #2a2824;
+}
+
+* {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(26, 24, 22, 0.22) 1px, transparent 0),
+    radial-gradient(circle at 3px 3px, rgba(26, 24, 22, 0.08) 1px, transparent 0);
+  background-size: 24px 24px, 18px 18px;
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    @apply rounded-[var(--radius)] border border-border bg-surface;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 30%),
+      radial-gradient(circle at 80% 0%, rgba(200, 169, 110, 0.18), transparent 25%),
+      radial-gradient(circle at 50% 100%, rgba(26, 24, 22, 0.12), transparent 30%);
+    mix-blend-mode: soft-light;
+  }
+
+  .animate-rise {
+    animation: rise 0.7s ease forwards;
+  }
+
+  .animation-delay-150 {
+    animation-delay: 0.15s;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animation-delay-450 {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
